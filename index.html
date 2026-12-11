@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>静岡・清水 4大名所 旅新聞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-match: #f8f4ec;
+      --card-bg: #fffdf9;
+      --teal-dark: #134e5e;
+      --navy-deep: #1e3a5f;
+      --gold-accent: #d9a74a;
+      --text-dark: #1e293b;
+      --text-muted: #334155;
+      --c1: #e05a47; /* 1. はとばキッチン */
+      --c2: #1d6fa5; /* 2. 駿河湾クルーズ */
+      --c3: #1f8a70; /* 3. 三保の松原 */
+      --c4: #b83b5e; /* 4. 久能山東照宮 */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-match);
+      color: var(--text-dark);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.55;
+      padding: 14px 12px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Main Newspaper Sheet */
+    .newspaper-sheet {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: var(--bg-match);
+      border: 2px solid var(--teal-dark);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(19, 78, 94, 0.12);
+      padding: 16px 18px 24px;
+    }
+
+    /* Newspaper Header */
+    .newspaper-header {
+      background: linear-gradient(90deg, var(--teal-dark) 0%, var(--navy-deep) 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 6px;
+      border-bottom: 3px solid var(--gold-accent);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .newspaper-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .newspaper-sub {
+      font-size: 0.85rem;
+      color: #fde08a;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Full-Width Left-to-Right Top Collage Image */
+    .hero-mix-box {
+      width: 100%;
+      background-color: var(--bg-match);
+      border: 2px solid #dfd6c3;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .hero-mix-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Step-by-Step Vertical Stack: 1 -> 2 -> 3 -> 4 */
+    .step-by-step-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .spot-box {
+      background: var(--card-bg);
+      border: 1.5px solid #e2d9c8;
+      border-radius: 6px;
+      padding: 14px 16px;
+      content-visibility: auto;
+      contain-intrinsic-size: 320px;
+    }
+
+    .spot-box.spot-1 { border-left: 6px solid var(--c1); }
+    .spot-box.spot-2 { border-left: 6px solid var(--c2); }
+    .spot-box.spot-3 { border-left: 6px solid var(--c3); }
+    .spot-box.spot-4 { border-left: 6px solid var(--c4); }
+
+    .spot-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .spot-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spot-1 .spot-num { background: var(--c1); }
+    .spot-2 .spot-num { background: var(--c2); }
+    .spot-3 .spot-num { background: var(--c3); }
+    .spot-4 .spot-num { background: var(--c4); }
+
+    .spot-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+
+    .spot-text {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      background: var(--bg-match);
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    /* Full-Width Horizontal Photo Rows */
+    .row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .row-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+    }
+
+    .pic-item {
+      background: #ffffff;
+      border: 1px solid #dfd6c3;
+      border-radius: 4px;
+      padding: 5px 5px 7px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+
+    .pic-item:hover {
+      border-color: var(--teal-dark);
+    }
+
+    .pic-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #e2e8f0;
+      position: relative;
+    }
+
+    .row-6 .pic-frame {
+      aspect-ratio: 3 / 3.4;
+    }
+
+    .pic-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .pic-frame img.pos-center {
+      object-position: center center;
+    }
+
+    .pic-frame img.pos-right {
+      object-position: 80% 25%;
+    }
+
+    /* Play Button Overlay on Video Cards */
+    .video-play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.28);
+    }
+
+    .play-icon-circle {
+      background: rgba(224, 90, 71, 0.95);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .pic-cap {
+      font-size: 0.76rem;
+      line-height: 1.35;
+      color: var(--text-dark);
+      font-weight: 600;
+      text-align: center;
+      margin-top: 5px;
+      padding: 0 2px;
+    }
+
+    /* Lightbox Modal for Both Photos and Videos */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.active {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      max-width: 920px;
+      width: 100%;
+      padding: 16px;
+      position: relative;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--c1);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .lightbox-card img,
+    .lightbox-card video {
+      max-height: 78vh;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #000;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .row-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .row-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .row-4,
+      .row-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="newspaper-sheet">
+    <!-- Newspaper Header -->
+    <header class="newspaper-header">
+      <h1 class="newspaper-title">静岡・清水 4大名所 旅新聞</h1>
+      <p class="newspaper-sub">1. エスパルスドリームプラザ「はとばキッチン」  •  2. 駿河湾クルーズ（清水港）  •  3. 三保の松原  •  4. 久能山東照宮</p>
+    </header>
+
+    <!-- Full-Width Left-to-Right Top Mixed Photo Collage -->
+    <div class="hero-mix-box" onclick="openLightbox('hero_all_photos_mix.jpg', '静岡・清水 4大名所 記念フォト総集編')">
+      <img src="hero_all_photos_mix.jpg" alt="4大名所 全写真ミックスコラージュ" decoding="async" />
+    </div>
+
+    <!-- Step-by-Step Stack: 1 -> 2 -> 3 -> 4 (One Below the Other) -->
+    <div class="step-by-step-stack">
+
+      <!-- 1. エスパルスドリームプラザ「はとばキッチン」 -->
+      <section class="spot-box spot-1">
+        <div class="spot-head">
+          <span class="spot-num">1</span>
+          <h2 class="spot-name">エスパルスドリームプラザ「はとばキッチン」</h2>
+        </div>
+        <p class="spot-text">
+          清水港のすぐそばにある人気のバイキングレストランです。大きな窓から海や船を眺めながら、新鮮なマグロ寿司や揚げたての天ぷら、カレー、デザートまで美味しい料理をみんなで楽しく味わいました。
+        </p>
+        <div class="row-4">
+          <div class="pic-item" onclick="openLightbox('hatoba_eating_1.jpg', '清水港を眺めながらお寿司と天ぷらランチ')">
+            <div class="pic-frame"><img src="thumbs/hatoba_eating_1.jpg" alt="はとばキッチン食事1" decoding="async" /></div>
+            <div class="pic-cap">清水港を眺めながらお寿司と天ぷらランチ</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('hatoba_eating_2.jpg', 'お寿司やサラダ、ケーキ・プリンを満喫')">
+            <div class="pic-frame"><img src="thumbs/hatoba_eating_2.jpg" alt="はとばキッチン食事2" decoding="async" /></div>
+            <div class="pic-cap">お寿司やサラダ、ケーキ・プリンを満喫</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('hatoba_eating_3.jpg', 'カレーやうどん、唐揚げなど豊富なメニュー')">
+            <div class="pic-frame"><img src="thumbs/hatoba_eating_3.jpg" alt="はとばキッチン食事3" decoding="async" /></div>
+            <div class="pic-cap">カレーやうどん、唐揚げなど豊富なメニュー</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('hatoba_buffet_scene.jpg', '海の幸がずらりと並ぶ「はとばキッチン」店内')">
+            <div class="pic-frame"><img class="pos-center" src="thumbs/hatoba_buffet_scene.jpg" alt="はとばキッチン店内" decoding="async" /></div>
+            <div class="pic-cap">海の幸がずらりと並ぶ「はとばキッチン」店内</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 駿河湾クルーズ（清水港） -->
+      <section class="spot-box spot-2">
+        <div class="spot-head">
+          <span class="spot-num">2</span>
+          <h2 class="spot-name">駿河湾クルーズ（清水港）</h2>
+        </div>
+        <p class="spot-text">
+          日本三大美港「清水港」から出航し、駿河湾をめぐる遊覧船です。オープンデッキで心地よい潮風を感じながら、大型コンテナ船や360度の海の景色、仲間との記念撮影を楽しみました。
+        </p>
+        <div class="row-6">
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_132456.jpg', '潮風を感じる展望デッキ')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_132456.jpg" alt="クルーズ1" decoding="async" /></div>
+            <div class="pic-cap">潮風を感じる展望デッキ</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133110.jpg', '船上での記念ツーショット')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133110.jpg" alt="クルーズ2" decoding="async" /></div>
+            <div class="pic-cap">船上での記念ツーショット</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133129.jpg', '広い駿河湾をバックに記念撮影')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133129.jpg" alt="クルーズ3" decoding="async" /></div>
+            <div class="pic-cap">広い海をバックに1枚</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133132.jpg', '海の上で爽快グッドポーズ')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133132.jpg" alt="クルーズ4" decoding="async" /></div>
+            <div class="pic-cap">海の上で爽快グッドポーズ</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133137.jpg', '青いデッキと白い手すり越しに清水港を望む')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133137.jpg" alt="クルーズ5" decoding="async" /></div>
+            <div class="pic-cap">青いデッキと白い手すり</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133141.jpg', '仲間で賑わうオープンデッキ')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133141.jpg" alt="クルーズ6" decoding="async" /></div>
+            <div class="pic-cap">仲間で賑わうデッキ</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133143.jpg', '船首デッキでの記念スナップ')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133143.jpg" alt="クルーズ7" decoding="async" /></div>
+            <div class="pic-cap">船首デッキでのスナップ</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133147.jpg', '清水港の街並みを背景に記念撮影')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133147.jpg" alt="クルーズ8" decoding="async" /></div>
+            <div class="pic-cap">清水港の街並みを背に</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133152.jpg', '海風が心地よいデッキでのポートレート')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133152.jpg" alt="クルーズ9" decoding="async" /></div>
+            <div class="pic-cap">海風が心地よいデッキにて</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_133346.jpg', 'クルーズ船デッキでの記念ショット')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_133346.jpg" alt="クルーズ10" decoding="async" /></div>
+            <div class="pic-cap">クルーズ船での記念ショット</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_132521.jpg', '海上から間近に見る大型コンテナ船')">
+            <div class="pic-frame"><img class="pos-center" src="thumbs/IMG_20260912_132521.jpg" alt="クルーズ11" decoding="async" /></div>
+            <div class="pic-cap">間近に見る大型コンテナ船</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_132528.jpg', '穏やかに広がる駿河湾の海原')">
+            <div class="pic-frame"><img class="pos-center" src="thumbs/IMG_20260912_132528.jpg" alt="クルーズ12" decoding="async" /></div>
+            <div class="pic-cap">穏やかに広がる駿河湾</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 三保の松原（みほのまつばら） -->
+      <section class="spot-box spot-3">
+        <div class="spot-head">
+          <span class="spot-num">3</span>
+          <h2 class="spot-name">三保の松原（みほのまつばら）</h2>
+        </div>
+        <p class="spot-text">
+          富士山の世界文化遺産に登録されている景勝地です。大きな松並木が続く遊歩道「神の道」を抜けると、黒い砂浜と白い波が打ち寄せる美しい海岸が広がります。
+        </p>
+        <div class="row-4">
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_140701.jpg', '立派な松並木が続く遊歩道「神の道」')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_140701.jpg" alt="三保の松原1" decoding="async" /></div>
+            <div class="pic-cap">立派な松並木が続く遊歩道「神の道」</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_141944.jpg', '白い波が打ち寄せる三保の黒砂海岸')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_141944.jpg" alt="三保の松原2" decoding="async" /></div>
+            <div class="pic-cap">白い波が打ち寄せる三保の黒砂海岸</div>
+          </div>
+          <div class="pic-item" onclick="openVideoLightbox('VID_20260912_141657.mp4', '【動画①】三保の松原・波打ち際の風景')">
+            <div class="pic-frame">
+              <img src="thumbs/IMG_20260912_141944.jpg" alt="動画①サムネイル" decoding="async" />
+              <div class="video-play-badge">
+                <span class="play-icon-circle">▶ 動画再生①</span>
+              </div>
+            </div>
+            <div class="pic-cap">【動画①】三保の松原・波打ち際の風景</div>
+          </div>
+          <div class="pic-item" onclick="openVideoLightbox('VID_20260912_141720.mp4', '【動画②】三保の海岸散策ムービー')">
+            <div class="pic-frame">
+              <img src="thumbs/IMG_20260912_140701.jpg" alt="動画②サムネイル" decoding="async" />
+              <div class="video-play-badge">
+                <span class="play-icon-circle">▶ 動画再生②</span>
+              </div>
+            </div>
+            <div class="pic-cap">【動画②】三保の海岸散策ムービー</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 久能山東照宮（くのうざんとうしょうぐう） -->
+      <section class="spot-box spot-4">
+        <div class="spot-head">
+          <span class="spot-num">4</span>
+          <h2 class="spot-name">久能山東照宮（くのうざんとうしょうぐう）</h2>
+        </div>
+        <p class="spot-text">
+          徳川家康公が祀られている国宝の神社です。名物の1,159段の石段を登ると、眼下に青い駿河湾とイチゴのハウス群が一望でき、豪華な社殿と絶景を楽しめました。
+        </p>
+        <div class="row-6">
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_153232.jpg', '緑の森に映える久能山東照宮の門')">
+            <div class="pic-frame"><img class="pos-center" src="thumbs/IMG_20260912_153232.jpg" alt="久能山1" decoding="async" /></div>
+            <div class="pic-cap">緑の森に映える社殿の門</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_152301_1.jpg', '石段の途中から駿河湾を一望')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_152301_1.jpg" alt="久能山2" decoding="async" /></div>
+            <div class="pic-cap">石段の途中から駿河湾を一望</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_152439.jpg', '1,159段の石段を一歩ずつ登る')">
+            <div class="pic-frame"><img src="thumbs/IMG_20260912_152439.jpg" alt="久能山3" decoding="async" /></div>
+            <div class="pic-cap">1,159段の石段を登る</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_153143.jpg', '木々に包まれた歴史ある参道')">
+            <div class="pic-frame"><img class="pos-center" src="thumbs/IMG_20260912_153143.jpg" alt="久能山4" decoding="async" /></div>
+            <div class="pic-cap">木々に包まれた歴史ある参道</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_152428.jpg', '高台からの絶景記念セルフィー')">
+            <div class="pic-frame"><img class="pos-right" src="thumbs/IMG_20260912_152428.jpg" alt="久能山5" decoding="async" /></div>
+            <div class="pic-cap">高台からの絶景セルフィー</div>
+          </div>
+          <div class="pic-item" onclick="openLightbox('IMG_20260912_152350.jpg', '麓のイチゴハウス群と広い水平線')">
+            <div class="pic-frame"><img class="pos-center" src="thumbs/IMG_20260912_152350.jpg" alt="久能山6" decoding="async" /></div>
+            <div class="pic-cap">イチゴハウス群と水平線</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Photo & Video Zoom Lightbox -->
+  <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">✕ 閉じる</button>
+      <img id="lightbox-img" src="" alt="拡大写真" style="display:none;" />
+      <video id="lightbox-video" controls playsinline style="display:none; width:100%; max-height:76vh;"></video>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      const img = document.getElementById('lightbox-img');
+      const vid = document.getElementById('lightbox-video');
+      vid.pause();
+      vid.removeAttribute('src');
+      vid.innerHTML = '';
+      vid.style.display = 'none';
+
+      img.src = src;
+      img.style.display = 'block';
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function openVideoLightbox(videoSrc, caption) {
+      const img = document.getElementById('lightbox-img');
+      const vid = document.getElementById('lightbox-video');
+      img.style.display = 'none';
+      img.src = '';
+
+      vid.src = videoSrc;
+      vid.style.display = 'block';
+      vid.load();
+      vid.play().catch(function(){});
+
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      const vid = document.getElementById('lightbox-video');
+      vid.pause();
+      vid.removeAttribute('src');
+      vid.innerHTML = '';
+      vid.style.display = 'none';
+
+      document.getElementById('lightbox-img').src = '';
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
